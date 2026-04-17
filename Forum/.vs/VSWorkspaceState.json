@@ -1,0 +1,12 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\client",
+    "\\client\\uploads",
+    "\\server",
+    "\\server\\config",
+    "\\server\\models"
+  ],
+  "SelectedNode": "\\server\\config\\sequelize.js",
+  "PreviewInSolutionExplorer": false
+}

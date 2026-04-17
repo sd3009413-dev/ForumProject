@@ -1,0 +1,7 @@
+server/.env
+node_modules/
+.env
+uploads/
+*.sqlite
+*.sqlite3
+dist/

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Форум</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <a href="/index.html" class="logo">Форум</a>
+
+            <nav class="nav">
+                <a href="/index.html">Главная</a>
+                <a href="/messages.html">Переписки</a>
+                <a href="/subscriptions.html" id="subscriptions-link">Подписки</a>
+            </nav>
+
+            <div class="search-form">
+                <input type="text" placeholder="Поиск..." class="search-input" id="search-input">
+                <button class="btn btn-primary" id="search-btn">Найти</button>
+            </div>
+
+            <div class="auth-buttons">
+                <a href="/login.html" class="btn btn-outline">Войти</a>
+                <a href="/register.html" class="btn btn-primary">Регистрация</a>
+            </div>
+
+            <div class="user-menu" style="display: none;">
+                <img src="/uploads/default-avatar.svg" alt="Avatar" class="avatar">
+                <span class="username">Пользователь</span>
+                <div class="dropdown">
+                    <a href="/profile.html">Профиль</a>
+                    <a href="/messages.html">Сообщения</a>
+                    <a href="#" id="logout-btn">Выйти</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <div class="content-wrapper">
+            <!-- Боковая панель -->
+            <aside class="sidebar">
+                <div class="sidebar-card">
+                    <button class="create-post-btn" id="create-post-btn">
+                        + Создать дискуссию
+                    </button>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>📂 Категории</h3>
+                    <ul class="category-list" id="categories-list">
+                        <li><a href="#">Все дискуссии</a><span class="category-count">0</span></li>
+                        <li><a href="#">Обновления</a><span class="category-count">0</span></li>
+                        <li><a href="#">Новости</a><span class="category-count">0</span></li>
+                        <li><a href="#">Обсуждения</a><span class="category-count">0</span></li>
+                        <li><a href="#">Вопросы</a><span class="category-count">0</span></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>🏷️ Популярные теги</h3>
+                    <div class="tags-cloud" id="tags-cloud">
+                        <a href="#" class="tag">обновление</a>
+                        <a href="#" class="tag">игра</a>
+                        <a href="#" class="tag">аукцион</a>
+                        <a href="#" class="tag">новости</a>
+                        <a href="#" class="tag">кастинг</a>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Основной контент -->
+            <div class="main-content">
+                <div class="posts-list" id="posts-list">
+                    <div class="loading">Загрузка постов...</div>
+                </div>
+
+                <div class="pagination" id="pagination"></div>
+            </div>
+        </div>
+    </main>
+
+    <div id="error-message" class="error-message" style="display: none;"></div>
+
+    <!-- Модальное окно для создания/редактирования поста -->
+    <div id="post-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Создать дискуссию</h2>
+                <span class="modal-close">&times;</span>
+            </div>
+
+            <form id="post-form" enctype="multipart/form-data">
+                <input type="hidden" id="post-id" name="postId">
+
+                <div class="form-group">
+                    <label for="post-title">Заголовок *</label>
+                    <input type="text" id="post-title" name="title" required placeholder="Введите заголовок">
+                </div>
+
+                <div class="form-group">
+                    <label for="post-content">Содержание *</label>
+                    <textarea id="post-content" name="content" rows="8" required placeholder="Введите текст сообщения..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="post-category">Категория *</label>
+                    <select id="post-category" name="categoryId" required>
+                        <option value="">Загрузка...</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="post-tags">Теги</label>
+                    <input type="text"
+                           id="post-tags"
+                           name="tags"
+                           placeholder="Например: Игры, Мемы, помощь">
+                </div>
+
+                <div class="form-group">
+                    <label for="post-images">Добавить фото, видео, аудио</label>
+                    <input type="file" id="post-images" name="images" multiple accept="image/*,video/*,audio/*" onchange="handleFileSelect(event)">
+                    <small class="form-hint">Поддерживаются: JPG, PNG, GIF, MP4, MP3, WAV. Максимум 5 файлов, до 20MB каждый</small>
+                </div>
+
+                <!-- Секция с текущими медиафайлами -->
+                <div id="current-media" class="current-media" style="display: none;">
+                    <label>📷 Текущие медиафайлы:</label>
+                    <div id="media-preview" class="media-preview"></div>
+                </div>
+
+                <!-- Секция с новыми медиафайлами -->
+                <div id="new-media-section" class="new-media-section" style="display: none;">
+                    <label>🆕 Новые файлы:</label>
+                    <div id="new-files-preview" class="new-files-preview"></div>
+                </div>
+
+                <div class="modal-buttons">
+                    <button type="button" class="btn btn-secondary" id="modal-cancel">Отмена</button>
+                    <button type="submit" class="btn btn-primary" id="modal-submit">Опубликовать</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/main.js"></script>
+
+    <div id="commentsModal" class="modal hidden">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h3>Комментарии</h3>
+                <span class="close" onclick="closeComments()">×</span>
+            </div>
+
+            <div id="modalCommentsList" class="modal-comments"></div>
+
+            <div class="modal-input">
+                <input type="text" id="modalCommentInput" placeholder="Написать комментарий..." />
+                <button onclick="sendModalComment()">Отправить</button>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>

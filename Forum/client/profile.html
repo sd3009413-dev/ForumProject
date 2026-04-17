@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Профиль</title>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <main>
+      <div class="container">
+        <div class="profile-page-header">
+          <h1>Профиль</h1>
+          <a href="./index.html" class="card profile-back-link">На главную</a>
+        </div>
+
+        <div class="card profile-card">
+          <div class="profile-top">
+            <div class="profile-identity">
+              <img id="avatar" src="/uploads/default-avatar.svg" alt="avatar" class="profile-avatar-lg" />
+              <div class="profile-identity-text">
+                <div class="profile-username" id="username">—</div>
+                <div class="post-meta" id="email">—</div>
+              </div>
+            </div>
+
+            <div class="profile-actions">
+              <form id="username-form" class="profile-mini-form" novalidate>
+                <div class="profile-mini-title">Сменить ник</div>
+                <div class="profile-mini-row">
+                  <input
+                    type="text"
+                    name="username"
+                    id="username-input"
+                    minlength="3"
+                    maxlength="32"
+                    placeholder="Новый ник"
+                    required
+                  />
+                  <button type="submit" id="username-submit" class="profile-mini-btn">Ок</button>
+                </div>
+                <div id="username-error" class="alert alert-error" style="display: none"></div>
+                <div id="username-success" class="alert alert-success" style="display: none"></div>
+              </form>
+
+              <form id="avatar-form" class="profile-mini-form" novalidate>
+                <div class="profile-mini-title">Сменить аватар</div>
+                <div class="profile-mini-row">
+                  <input type="file" name="avatar" id="avatar-file" accept="image/*" />
+                  <button type="submit" id="avatar-submit" class="profile-mini-btn">Ок</button>
+                </div>
+                <div id="avatar-error" class="alert alert-error" style="display: none"></div>
+                <div id="avatar-success" class="alert alert-success" style="display: none"></div>
+              </form>
+
+              <button type="button" class="profile-dialog-btn" disabled title="Скоро здесь будет запуск диалога">
+                Начать диалог
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <strong>Мои посты</strong>
+            <div id="my-posts-empty" class="post-meta" style="margin-top: 8px; display: none">Пока нет постов</div>
+            <div id="my-posts-list" style="margin-top: 10px; display: grid; gap: 10px"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="./js/main.js" defer></script>
+    <script src="./js/profile.js" defer></script>
+  </body>
+</html>
+
